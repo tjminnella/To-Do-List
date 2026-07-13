@@ -1,0 +1,26 @@
+<div class="task-root">
+  <ng-container *ngIf="!editing">
+    <div class="task-view">
+      <div class="left">
+        <input type="checkbox" [checked]="todo.status === 'Completed'" (change)="update.emit({ ...todo, status: todo.status === 'Completed' ? 'New' : 'Completed' })" />
+        <span class="title">{{ todo.title }}</span>
+        <span class="status">[{{ todo.status }}]</span>
+      </div>
+      <div class="actions">
+        <button (click)="startEdit()">Edit</button>
+        <button (click)="doDelete()">Delete</button>
+      </div>
+    </div>
+  </ng-container>
+
+  <ng-container *ngIf="editing">
+    <div class="task-edit">
+      <input [(ngModel)]="editTitle" />
+      <select [(ngModel)]="editStatus">
+        <option *ngFor="let s of statuses" [value]="s">{{ s }}</option>
+      </select>
+      <button (click)="save()">Save</button>
+      <button (click)="cancel()">Cancel</button>
+    </div>
+  </ng-container>
+</div>

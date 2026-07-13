@@ -1,0 +1,28 @@
+<div class="todo-root">
+  <h2>To-do Tasks</h2>
+
+  <form (submit)="add(); $event.preventDefault()" class="add-form">
+    <input [(ngModel)]="newTitle" name="title" placeholder="What needs to be done?" />
+    <select [(ngModel)]="newStatus" name="status">
+      <option value="New">New</option>
+      <option value="InProgress">InProgress</option>
+      <option value="Rejected">Rejected</option>
+      <option value="Verified">Verified</option>
+      <option value="Completed">Completed</option>
+    </select>
+    <button type="submit">Add</button>
+  </form>
+
+  <div style="margin:1rem 0">
+    <label>Storage: </label>
+    <button (click)="setStorage('local')">Local</button>
+    <button (click)="setStorage('session')">Session</button>
+    <button (click)="setStorage('memory')">Memory</button>
+  </div>
+
+  <ul class="todo-list">
+    <li *ngFor="let todo of todos$ | async" class="todo-item">
+      <app-task [todo]="todo" (update)="onUpdate($event)" (remove)="onDelete($event)"></app-task>
+    </li>
+  </ul>
+</div>
